@@ -72,6 +72,7 @@ The checks and benches use generated text, a few short prompts and public Wikime
 - All images in one request share 4,096 image tokens, so each page of a long document is read at low resolution. Video is not served by this recipe.
 - The speed tables are for requests with no presence or frequency penalty.
 - Only the GB10 has been measured. The weights have been run with TensorFold only.
+- The default window is 131,072 tokens. Raising `CONTEXT` towards 340,000 with 8 conversations and drafting on can fault the server when a very long prompt arrives; see [RESULTS.md](RESULTS.md#a-fault-at-very-long-context).
 
 ## Licence and credits
 
