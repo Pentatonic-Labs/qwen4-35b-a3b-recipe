@@ -94,7 +94,7 @@ curl http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/jso
 
 Images go in as OpenAI `image_url` parts with a base64 `data:` URL (PNG, JPEG or WebP).
 
-The server listens on loopback only and has no authentication of its own here. Put an authenticating proxy in front of it before anything else can reach it.
+The server listens on loopback only and has no authentication of its own here. Put an authenticating proxy in front of it before anything else can reach it: `serve.sh` refuses to bind anything but loopback unless you set `ALLOW_PUBLIC_BIND=1`.
 
 ## What serve.sh sets
 

@@ -51,6 +51,18 @@ case "${1:-serve}" in
   print)   echo "TF_FLASHNEXT_PREFILL_MTP_LEAN=$TF_FLASHNEXT_PREFILL_MTP_LEAN ${cmd[*]}" ;;
   serve)   [ -f "$CKPT/tokenizer.json" ] || prepare
            [ -x "$BIN" ] || { echo "no server binary at $BIN; run ./setup.sh first" >&2; exit 1; }
+           # This server has no authentication of its own. Binding it to anything
+           # but loopback hands an open model endpoint to whoever can reach that
+           # address, so that takes an explicit opt-in.
+           case "$HOST" in
+             127.0.0.1|localhost|::1) ;;
+             *) if [ "${ALLOW_PUBLIC_BIND:-0}" != "1" ]; then
+                  echo "refusing to bind $HOST: this server has no authentication of its own." >&2
+                  echo "Put an authenticating proxy in front of it, or set ALLOW_PUBLIC_BIND=1 if you mean it." >&2
+                  exit 1
+                fi
+                echo "warning: binding $HOST with no authentication (ALLOW_PUBLIC_BIND=1)" >&2 ;;
+           esac
            exec "${cmd[@]}" ;;
   *) echo "usage: $0 [serve|prepare|print]" >&2; exit 2 ;;
 esac
