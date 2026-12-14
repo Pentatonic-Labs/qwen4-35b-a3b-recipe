@@ -12,7 +12,7 @@ export PORT=${PORT:-8080}
 export BASE_URL=http://127.0.0.1:$PORT/v1
 INPUTS=$WORK/TensorFold/docs/receipts/qwen4-35b-vision/inputs.json
 mkdir -p "$OUT"
-[ -d "$OUT/images" ] || python3 "$HERE/fetch_images.py" "$INPUTS" "$OUT/images"
+python3 "$HERE/fetch_images.py" "$INPUTS" "$OUT/images"
 
 SERVER=
 stop() { [ -z "$SERVER" ] || { kill "$SERVER" 2>/dev/null || true; wait "$SERVER" 2>/dev/null || true; SERVER=; }; }

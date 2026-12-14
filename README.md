@@ -2,7 +2,7 @@
 
 The Pentatonic Labs recipe for serving [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), text and images, on a single NVIDIA DGX Spark:
 
-- **4-bit weights**: [Pentatonic-Labs/Qwen4-35B-A3B-NVFP4](https://huggingface.co/Pentatonic-Labs/Qwen4-35B-A3B-NVFP4) (about 33 GB, NVFP4 experts and MXFP8 linears), and the [script that makes them](export/).
+- **4-bit weights**: [PentatonicLabs/Qwen4-35B-A3B-NVFP4](https://huggingface.co/PentatonicLabs/Qwen4-35B-A3B-NVFP4) (about 33 GB, NVFP4 experts and MXFP8 linears), and the [script that makes them](export/).
 - **Upstream [TensorFold](https://github.com/ashhart/TensorFold)**, pinned to one commit. No fork, no patches.
 - **The model's own draft head** drafts tokens that the model verifies, so drafting changes speed and not the answer.
 - An OpenAI-compatible API, with tool calls, JSON-schema replies and image input.

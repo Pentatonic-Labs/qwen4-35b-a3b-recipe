@@ -2,7 +2,7 @@
 
 Images suggested: post 1 a terminal showing `./setup.sh && ./serve.sh`; post 4 the decode table; post 6 the leaderboard rows.
 
-## Labs account thread
+## Labs account thread (@WeArePentatonic)
 
 **1**
 Qwen4-35B-A3B, reading text and images, on one DGX Spark.
@@ -29,6 +29,6 @@ On SeesaBench, our office-work leaderboard, it matches the cloud full-precision 
 **7**
 Apache-2.0, built on the work of the Qwen team, NVIDIA Model Optimizer and TensorFold. Recipe: github.com/Pentatonic-Labs/qwen4-35b-a3b-recipe
 
-## Philip's quote-post
+## Philip's quote-post (of the @WeArePentatonic thread)
 
 We wanted a capable model that reads documents and pictures and runs inside a business's own building, on one small box. This is the recipe we landed on for Qwen4-35B-A3B: the weights, the script and the numbers, including how we took them. Try it and tell us where it falls short. Thank you to the Qwen team, to NVIDIA, and to Ash and the TensorFold contributors.

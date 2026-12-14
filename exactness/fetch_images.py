@@ -13,10 +13,15 @@ os.makedirs(sys.argv[2], exist_ok=True)
 for item in json.load(open(sys.argv[1])):
     if item.get("kind") != "picture":
         continue
-    req = urllib.request.Request(item["url"], headers={"User-Agent": "exactness-check/1.0"})
+    path = os.path.join(sys.argv[2], os.path.basename(item["file"]))
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            if hashlib.sha256(f.read()).hexdigest() == item["sha256"]:
+                continue
+    req = urllib.request.Request(item["source_url"], headers={"User-Agent": "exactness-check/1.0"})
     data = urllib.request.urlopen(req, timeout=120).read()
     if hashlib.sha256(data).hexdigest() != item["sha256"]:
         sys.exit(f"{item['file']}: hash mismatch")
-    with open(os.path.join(sys.argv[2], os.path.basename(item["file"])), "wb") as f:
+    with open(path, "wb") as f:
         f.write(data)
-    print(item["file"], item.get("license", ""))
+    print(item["file"], item.get("licence", ""))

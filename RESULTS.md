@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | engine | upstream TensorFold `1ce28b9630b8a76c5a218bcc0b10d3fe15d7537e`, built with `-Dflashnext-qwen4-moe` |
-| weights | Pentatonic-Labs/Qwen4-35B-A3B-NVFP4 (hashes in its `SHA256SUMS`) |
+| weights | PentatonicLabs/Qwen4-35B-A3B-NVFP4 (hashes in its `SHA256SUMS`) |
 | settings | as `serve.sh`: bf16 KV, MTP drafts, vision on, reasoning effort low, `TF_FLASHNEXT_PREFILL_MTP_LEAN=1`, cores 5-9 and 15-19 |
 | machine | one NVIDIA DGX Spark (GB10) |
 
