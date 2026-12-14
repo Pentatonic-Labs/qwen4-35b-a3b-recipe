@@ -1,0 +1,10 @@
+# Versions the published weights were made with (Python 3.12).
+torch==2.14.0
+transformers==5.26.0
+nvidia-modelopt==0.48.0
+accelerate==1.16.0
+safetensors==0.8.0
+huggingface_hub
+sentencepiece
+tiktoken
+scipy

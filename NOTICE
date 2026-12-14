@@ -1,0 +1,19 @@
+Pentatonic Labs Qwen4-35B-A3B recipe
+Copyright 2026 Pentatonic Ltd
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This recipe stands on other people's work:
+
+- Qwen4-35B-A3B by the Qwen team, Alibaba Cloud. Apache-2.0.
+  https://huggingface.co/Qwen/Qwen4-35B-A3B
+  The NVFP4 weights this recipe downloads are a quantised form of that model.
+- TensorFold by Ash Hart and contributors, the engine that serves it. Apache-2.0.
+  https://github.com/ashhart/TensorFold
+- NVIDIA Model Optimizer (nvidia-modelopt), used to quantise the weights. Apache-2.0.
+  https://github.com/NVIDIA/Model-Optimizer
+- xgrammar by the MLC team, for structured output. Apache-2.0. Downloaded and built by setup.sh.
+- libjpeg-turbo (IJG, BSD-3-Clause and zlib licences) and libwebp (BSD-3-Clause), the image decoders.
+  Downloaded and built by setup.sh; neither is included in this repository.
+- The test pictures the exactness check downloads come from Wikimedia Commons, under the licences listed
+  in TensorFold's docs/receipts/qwen4-35b-vision/inputs.json.
