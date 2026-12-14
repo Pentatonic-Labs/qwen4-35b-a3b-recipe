@@ -6,4 +6,4 @@ For review before the repository goes public. Delete this folder before it does.
 - `x-thread.md`: the Labs account thread and the quote-post.
 - `blog-post.md`: the short Labs post.
 
-`[BRACKETS]` are numbers that come from the public-build measurement. A sentence marked **only if** is dropped when the measurement does not support it.
+Every number in these drafts now comes from the measurement of the published build (`RESULTS.md`). The claims the measurement does not support have been removed rather than softened: no "fastest" claim, and no claim that the recipe matches the cloud entry.

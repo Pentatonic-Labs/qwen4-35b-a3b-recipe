@@ -49,11 +49,11 @@ All on one DGX Spark with the recipe's pinned build. Method and full tables: [RE
 
 | | |
 |---|---|
-| decode, 1 / 8 streams, code prompts | [DECODE_CODE_1] / [DECODE_CODE_8] tokens/s |
-| decode, 1 / 8 streams, prose prompts | [DECODE_PROSE_1] / [DECODE_PROSE_8] tokens/s |
-| prompt processing, 32k prompt | [PREFILL_32K] tokens/s |
-| longest context x conversations | [CAPACITY] |
-| SeesaBench, effort low / default | [SB_LOW] / [SB_DEFAULT] out of 100 (cloud API entry: [SB_CLOUD]) |
+| decode, 1 / 8 streams, code prompts | 94 / 331 tokens/s |
+| decode, 1 / 8 streams, prose prompts | 79 / 285 tokens/s |
+| prompt processing, 32k prompt | 4,090 tokens/s |
+| longest context x conversations | 22 at 131,072 tokens, or 11 at 262,144 |
+| SeesaBench, effort low / default | 65.0 / 61.0 out of 100 (cloud API entry: 65.5) |
 
 ## Limitations
 
@@ -61,6 +61,7 @@ All on one DGX Spark with the recipe's pinned build. Method and full tables: [RE
 - The limitations of the base model apply, including wrong or invented statements.
 - Tested with TensorFold on the GB10 only. Loading in Transformers, vLLM or SGLang has not been tested. The NVFP4 block scales are stored plain, not in the CSF-compressed form.
 - With the recipe's server, all images in a request share 4,096 image tokens; video is not served.
+- The recipe's default window is 131,072 tokens. At a 340,000-token window with 8 conversations and drafting on, a prompt of about 300,000 tokens arriving while the other conversations generate faulted the server in 3 of 5 runs. Keep `PARALLEL` low or run with `DRAFTS=0` if you raise the window that far.
 
 ## Credits and licence
 
