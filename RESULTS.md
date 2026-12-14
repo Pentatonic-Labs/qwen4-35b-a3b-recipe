@@ -78,7 +78,6 @@ Read small differences with care. The suite is small, and against the cloud entr
 
 **These scores were measured with `--context 340000 --parallel 8`**, so that the board's longest tasks fit. The recipe's default window is 131,072 tokens; see the note below before raising it.
 
-By category: _to be filled from the run's category tables._
 
 ## A fault at very long context
 
